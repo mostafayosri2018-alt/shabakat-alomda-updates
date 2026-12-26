@@ -13,7 +13,7 @@ body{background:#0b0a09;color:#fff;font-family:"Noto Sans Arabic","Noto Kufi Ara
 #bg{position:fixed;inset:0;z-index:0;background:#0b0a09}
 .ly{position:absolute;inset:0;background-size:cover;background-position:50% 42%;opacity:0;transition:opacity .55s ease}
 .ly.on{opacity:1}
-#bg .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,7,12,.60) 0%,rgba(5,7,12,.24) 22%,rgba(6,5,4,.30) 48%,rgba(6,5,4,.78) 78%,rgba(6,5,4,.94) 100%)}
+#bg .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,7,12,.48) 0%,rgba(5,7,12,.10) 24%,rgba(6,5,4,.22) 50%,rgba(6,5,4,.74) 78%,rgba(6,5,4,.93) 100%)}
 #bg .grain{position:absolute;inset:0;opacity:.05;background-image:radial-gradient(rgba(255,255,255,.9) .5px,transparent .5px);background-size:3px 3px}
 
 /* ===== شاشة البداية ===== */
@@ -303,7 +303,7 @@ $('sh-x').onclick=function(){$('sheet').classList.remove('on')};
 $('sheet').onclick=function(e){if(e.target.id==='sheet')$('sheet').classList.remove('on')};
 
 /* ===== الخلفيات: كل قسم له مشهده ===== */
-var SCENES={dawn:'s-dawn.jpg',garden:'s-garden.jpg',dome:'s-dome.jpg',azkar:'s-azkar.jpg',gold:'s-gold.jpg',arch:'s-arch.jpg'};
+var SCENES={dawn:'bg1.jpg',garden:'bg2.jpg',dome:'bg3.jpg',azkar:'bg4.jpg',gold:'bg5.jpg',arch:'bg6.jpg'};
 var loaded={},front=0,layers=[$('bgA'),$('bgB')],curScene='';
 function setScene(name){
   if(name===curScene) return; curScene=name;
