@@ -13,7 +13,8 @@ body{background:#0b0a09;color:#fff;font-family:"Noto Sans Arabic","Noto Kufi Ara
 #bg{position:fixed;inset:0;z-index:0;background:#0b0a09}
 .ly{position:absolute;inset:0;background-size:cover;background-position:50% 42%;opacity:0;transition:opacity .55s ease}
 .ly.on{opacity:1}
-#bg .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,7,12,.48) 0%,rgba(5,7,12,.10) 24%,rgba(6,5,4,.22) 50%,rgba(6,5,4,.74) 78%,rgba(6,5,4,.93) 100%)}
+#bg .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,6,11,.62) 0%,rgba(5,7,12,.22) 26%,rgba(6,5,4,.30) 52%,rgba(6,5,4,.82) 79%,rgba(6,5,4,.95) 100%)}
+#bg .vig{position:absolute;inset:0;background:radial-gradient(125% 78% at 50% 44%,transparent 42%,rgba(0,0,0,.46) 100%)}
 #bg .grain{position:absolute;inset:0;opacity:.05;background-image:radial-gradient(rgba(255,255,255,.9) .5px,transparent .5px);background-size:3px 3px}
 
 /* ===== شاشة البداية ===== */
@@ -27,11 +28,13 @@ body{background:#0b0a09;color:#fff;font-family:"Noto Sans Arabic","Noto Kufi Ara
     0 12px 22px rgba(0,0,0,.55),0 18px 44px rgba(240,160,40,.30);
   opacity:0;transform:translateY(16px) scale(.96);transition:opacity .7s,transform .8s cubic-bezier(.2,.9,.25,1)}
 #logo.in{opacity:1;transform:none}
-#byline{margin-top:16px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:14px;font-weight:800;color:#F3E3C8;opacity:0;transition:opacity .6s}
+#byline{margin-top:16px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:14px;font-weight:800;color:#F7EAD6;text-shadow:0 2px 12px rgba(0,0,0,.95);opacity:0;transition:opacity .6s}
 #byline.in{opacity:1}
 #byline .chip{border:1px solid rgba(246,196,99,.55);color:#F6C463;border-radius:20px;padding:3px 10px;font-size:11px;font-weight:800}
-#tag{margin-top:14px;font-size:12.5px;font-weight:700;color:rgba(255,240,220,.72);text-align:center;line-height:1.7;opacity:0;transition:opacity .6s}
+#tag{margin-top:14px;font-size:12.5px;font-weight:800;color:rgba(255,246,236,.92);text-shadow:0 2px 12px rgba(0,0,0,.95),0 0 26px rgba(0,0,0,.85);text-align:center;line-height:1.7;opacity:0;transition:opacity .6s}
 #tag.in{opacity:1}
+#splash:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(2,3,6,.95) 0%,rgba(2,3,6,.80) 15%,rgba(2,3,6,.48) 30%,rgba(2,3,6,.14) 46%,rgba(0,0,0,0) 62%)}
+#logoW,#login{position:relative;z-index:1}
 #skip{position:absolute;top:calc(14px + env(safe-area-inset-top));right:14px;font-size:11.5px;font-weight:800;color:rgba(255,255,255,.62);background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:6px 12px;opacity:0;transition:opacity .5s}
 #skip.in{opacity:1}
 /* كارت الدخول الزجاجي */
@@ -149,7 +152,7 @@ input[type=range]:disabled{opacity:.4}
 .seg button.on{color:#2A1B0F;background:linear-gradient(160deg,#F9CE78,#DE9A2A);border-color:transparent}
 /* وسم تجريبي */
 .demo{display:inline-block;font-size:9.5px;font-weight:900;color:#3A1E05;background:linear-gradient(160deg,#F9CE78,#E2A032);border-radius:20px;padding:3px 9px;vertical-align:middle}
-.note{font-size:11px;font-weight:700;color:rgba(255,244,228,.66);line-height:1.75;text-align:center;margin:10px 4px 0}
+.note{font-size:11px;font-weight:700;color:rgba(255,246,235,.78);text-shadow:0 2px 10px rgba(0,0,0,.9);line-height:1.75;text-align:center;margin:10px 4px 0}
 /* الشريط السفلي */
 #nav{position:fixed;left:0;right:0;bottom:0;z-index:30;display:none;justify-content:space-around;align-items:flex-end;
   background:linear-gradient(180deg,#161210,#0D0A08);border-top:1px solid rgba(255,255,255,.09);
@@ -177,7 +180,7 @@ input[type=range]:disabled{opacity:.4}
 </head>
 <body>
 
-<div id="bg"><div class="ly" id="bgA"></div><div class="ly" id="bgB"></div><div class="veil"></div><div class="grain"></div></div>
+<div id="bg"><div class="ly" id="bgA"></div><div class="ly" id="bgB"></div><div class="veil"></div><div class="vig"></div><div class="grain"></div></div>
 
 <div id="splash">
   <div id="skip">تخطي ›</div>
@@ -270,7 +273,7 @@ input[type=range]:disabled{opacity:.4}
       </div>
     </div>
     <div class="glass" style="padding:6px 14px">
-      <div class="row" style="padding-top:8px"><div class="txt"><div class="nm">سرعة كل جهاز</div><div class="mt">بلا حدود · محدود · أولوية عليا</div></div><span class="demo">بيانات تجريبية</span></div>
+      <div class="row" style="padding-top:8px"><div class="txt"><div class="nm">نصيب كل جهاز من السرعة</div><div class="mt">نسبي من الراوتر — وزن لكل جهاز، مش كاب صلب</div></div><span class="demo">بيانات تجريبية</span></div>
       <div class="dvc">
         <div class="dvh"><div class="av g2">م</div><div class="txt"><div class="nm">موبايلي مصطفى</div><div class="mt"><span class="spd">12.4</span> ميجا دلوقتي · <span class="st">بلا حدود</span></div></div></div>
         <div class="seg"><button class="on" data-s="free">بلا حدود</button><button data-s="limit">محدود</button><button data-s="prio">أولوية عليا</button></div>
@@ -284,7 +287,7 @@ input[type=range]:disabled{opacity:.4}
         <div class="seg"><button data-s="free">بلا حدود</button><button class="on" data-s="limit">محدود</button><button data-s="prio">أولوية عليا</button></div>
       </div>
     </div>
-    <div class="note">العينة دي تجريبية والأرقام مش من الراوتر. التطبيق هيحتاج الراوتر يدعم التحكم في السرعة (QoS) عشان السقف والحدود تشتغل بجد — ولو الفيرموير مش بيدعمها الشاشة هتقول كده صريح بدل ما توعد بحاجة مش موجودة.</div>
+    <div class="note">الأرقام هنا تجريبية مش من الراوتر. في النسخة الكاملة: سقف السرعة بيتظبط على مستوى البورت/الشبكة، ونصيب كل جهاز بيتظبط كنسبة وزن من الراوتر (H188A بيدعم الأولوية النسبية بس — مفيش كاب صلب لكل جهاز)، ولو حاجة مش مدعومة الشاشة بتقولها صريحة.</div>
   </div>
   <div class="scr" id="sites">
     <div class="sub">الحجب وDNS العائلي</div>
@@ -360,7 +363,7 @@ $('sh-x').onclick=function(){$('sheet').classList.remove('on')};
 $('sheet').onclick=function(e){if(e.target.id==='sheet')$('sheet').classList.remove('on')};
 
 /* ===== الخلفيات: كل قسم له مشهده ===== */
-var SCENES={dawn:'bg1.jpg',garden:'bg2.jpg',dome:'bg3.jpg',speed:'bg7.jpg',azkar:'bg4.jpg',gold:'bg5.jpg',arch:'bg6.jpg'};
+var SCENES={ctl:'bg7.jpg',desk:'bg1.jpg',nodes:'bg2.jpg',fiber:'bg3.jpg',city:'bg4.jpg',servers:'bg5.jpg',corner:'bg6.jpg'};
 var loaded={},front=0,layers=[$('bgA'),$('bgB')],curScene='';
 function setScene(name){
   if(name===curScene) return; curScene=name;
@@ -400,7 +403,7 @@ function enterApp(){
 /* ===== التابات ===== */
 var IDS=['home','devs','speed','sites','usage','more'];
 var TT=['شبكة العمدة','الأجهزة','السرعة','المواقع','الاستهلاك','المزيد'];
-var SC=['garden','dome','speed','azkar','gold','arch'];
+var SC=['desk','nodes','fiber','city','corner','servers'];
 var cur=-1;
 function show(i){
   cur=i;
@@ -409,7 +412,7 @@ function show(i){
   $('ttl').textContent=TT[i];
   setScene(SC[i]);
   if(i===0) countUp();
-  if(i===4) setScene('gold');
+  
   $('app').scrollTop=0;
 }
 qa('.tab').forEach(function(t){t.onclick=function(){show(+t.dataset.i)}});
@@ -479,7 +482,7 @@ qa('.glass .row').forEach(function(r){r.onclick=function(e){
 }});
 
 /* ===== البداية ===== */
-setScene('dawn');
+setScene('ctl');
 var _q=new URLSearchParams(location.search);
 if(_q.get('t')){
   T.playing=false;
