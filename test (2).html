@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#05070c">
+<title>اختبار الوصول للراوتر — شبكة العمدة</title>
+<style>
+:root{
+  --gold:#f2c14e;--gold2:#8d6a18;--ink:#05070c;
+  --card:rgba(17,21,30,.78);--line:rgba(242,193,78,.26);
+  --txt:#f5f2ea;--mut:#98a1b0;--ok:#3ec97a;--bad:#e5544b;--warn:#e8a33d;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:
+    radial-gradient(120% 55% at 50% -10%, #101728 0%, #070a12 55%, #03050a 100%);
+  color:var(--txt);
+  font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;
+  line-height:1.65;font-size:16px;
+  padding:16px 13px 44px;min-height:100vh;
+}
+h1{font-size:1.32rem;margin:0 0 2px;letter-spacing:.2px}
+.sub{color:var(--mut);font-size:.82rem;margin-bottom:14px}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:16px;
+  padding:13px 14px;margin-bottom:12px;
+  box-shadow:0 8px 26px rgba(0,0,0,.45);
+}
+.card h2{font-size:.9rem;margin:0 0 9px;color:var(--gold);font-weight:600;letter-spacing:.2px}
+.row{display:flex;gap:10px;justify-content:space-between;align-items:flex-start;padding:5px 0;font-size:.86rem;border-bottom:1px dashed rgba(255,255,255,.055)}
+.row:last-child{border-bottom:0}
+.row .k{color:var(--mut);flex:0 0 auto}
+.row .v{text-align:left;word-break:break-word;font-variant-numeric:tabular-nums;max-width:62%}
+.chip{display:inline-block;padding:1px 9px;border-radius:999px;font-size:.74rem;font-weight:700;border:1px solid transparent;white-space:nowrap}
+.c-ok{background:rgba(62,201,122,.14);color:var(--ok);border-color:rgba(62,201,122,.4)}
+.c-bad{background:rgba(229,84,75,.14);color:var(--bad);border-color:rgba(229,84,75,.4)}
+.c-warn{background:rgba(232,163,61,.14);color:var(--warn);border-color:rgba(232,163,61,.4)}
+.c-idle{background:rgba(255,255,255,.07);color:var(--mut);border-color:rgba(255,255,255,.14)}
+.verdict{border-width:1.5px}
+.verdict .big{font-size:1.06rem;font-weight:800;margin:0 0 6px;line-height:1.45}
+.verdict p{margin:0;font-size:.85rem;color:#d7dce4}
+.btn{
+  display:block;width:100%;text-align:center;text-decoration:none;
+  background:linear-gradient(180deg,#f6cd63,#d9a52f);color:#231a04;font-weight:800;
+  border:0;border-radius:13px;padding:13px;font-size:.95rem;margin:10px 0 0;
+  box-shadow:0 6px 18px rgba(217,165,47,.24);cursor:pointer;font-family:inherit;
+}
+.btn.ghost{background:transparent;color:var(--gold);border:1px solid var(--line);box-shadow:none;font-weight:700}
+.test{padding:9px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.test:last-child{border-bottom:0;padding-bottom:0}
+.test .t-head{display:flex;gap:8px;align-items:center;justify-content:space-between}
+.test .t-name{font-size:.87rem;font-weight:600}
+.test .t-detail{font-size:.76rem;color:var(--mut);margin-top:3px;word-break:break-word;font-family:ui-monospace,Menlo,Consolas,monospace;direction:ltr;text-align:left}
+pre{background:#04060b;border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:10px;font-size:.7rem;color:#b9c2d0;overflow:auto;max-height:220px;direction:ltr;text-align:left;white-space:pre-wrap;word-break:break-word;margin:9px 0 0}
+.note{font-size:.75rem;color:var(--mut);margin-top:9px}
+a{color:var(--gold)}
+</style>
+</head>
+<body>
+
+<h1>اختبار الوصول للراوتر</h1>
+<div class="sub">صفحة فحص واحدة — تشتغل من الموبايل على واي فاي الراوتر، وبتقول بالأسماء إيه اللي بيحصل.</div>
+
+<div class="card">
+  <h2>الحالة</h2>
+  <div class="row"><span class="k">المصدر</span><span class="v" id="i-origin">—</span></div>
+  <div class="row"><span class="k">اتصال آمن (https)</span><span class="v" id="i-secure">—</span></div>
+  <div class="row"><span class="k">دعم الشبكة المحلية (LNA)</span><span class="v" id="i-lna">—</span></div>
+  <div class="row"><span class="k">إذن الشبكة المحلية</span><span class="v" id="i-lnaperm">—</span></div>
+  <div class="row"><span class="k">نوع الشبكة</span><span class="v" id="i-net">—</span></div>
+  <div class="row"><span class="k">اسم الشبكة (SSID)</span><span class="v" id="i-ssid">—</span></div>
+</div>
+
+<div class="card verdict" id="verdict-card" style="border-color:rgba(255,255,255,.16)">
+  <div class="big" id="verdict">جاري الفحص…</div>
+  <p id="verdict-sub">بنجرب نوصل لـ <span style="direction:ltr;display:inline-block">http://192.168.1.1</span> بأكتر من طريقة.</p>
+</div>
+
+<div class="card">
+  <h2>الاختبارات</h2>
+  <div id="tests"></div>
+  <div class="note">التفسير المختصر: كروم بيرفض الطلب في أقل من ~١٠ مللي ثانية لو رفضه بنفسه (mixed content أو إذن الشبكة المحلية). لو أخد وقت أطول، يبقى الطلب خرج من المتصفح فعلًا ووصل للراوتر، والرفض بسبب CORS (الراوتر مش بيسمح لموقع تاني يقرا رده).</div>
+</div>
+
+<div class="card">
+  <h2>تأكيد يدوي</h2>
+  <p style="margin:0 0 4px;font-size:.85rem;color:#d7dce4">دوس الزرار ده: لو فتح صفحة دخول الراوتر (ZTE)، يبقى موبايلك على شبكة الراوتر وواصله فعلًا. ده الحكم النهائي، أدق من أي اختبار فوق.</p>
+  <a class="btn ghost" href="http://192.168.1.1/" target="_blank" rel="noopener">افتح واجهة الراوتر 192.168.1.1</a>
+</div>
+
+<div class="card">
+  <h2>النتيجة كنص</h2>
+  <pre id="log">—</pre>
+  <button class="btn" id="copy" type="button">انسخ النتيجة</button>
+  <button class="btn ghost" id="again" type="button">أعد الفحص</button>
+</div>
+
+<script>
+(function(){
+  var TARGET = 'http://192.168.1.1/';
+  var CTRL   = 'http://192.168.0.1/';
+  var TIMEOUT = 6000;
+  var results = [];
+  var logLines = [];
+
+  function $(id){ return document.getElementById(id); }
+  function ms(n){ return n + ' مللي ثانية'; }
+
+  function setChip(state, text){
+    var cls = state === 'ok' ? 'c-ok' : state === 'bad' ? 'c-bad' : state === 'warn' ? 'c-warn' : 'c-idle';
+    return '<span class="chip ' + cls + '">' + text + '</span>';
+  }
+
+  function addTest(name, html){
+    var d = document.createElement('div');
+    d.className = 'test';
+    d.innerHTML = '<div class="t-head"><span class="t-name">' + name + '</span>' + html.chip + '</div>' +
+                  (html.detail ? '<div class="t-detail">' + html.detail + '</div>' : '');
+    $('tests').appendChild(d);
+  }
+
+  function timedFetch(url, opts, timeout){
+    var t0 = performance.now();
+    var ctrl = new AbortController();
+    var timer = setTimeout(function(){ ctrl.abort(); }, timeout || TIMEOUT);
+    return fetch(url, Object.assign({}, opts, {signal: ctrl.signal, cache: 'no-store'}))
+      .then(function(r){
+        clearTimeout(timer);
+        return {ok:true, ms:Math.round(performance.now()-t0), status:r.status, type:r.type};
+      })
+      .catch(function(e){
+        clearTimeout(timer);
+        return {ok:false, ms:Math.round(performance.now()-t0),
+                err:(e && e.name ? e.name : 'Error') + (e && e.message ? ': ' + e.message : '')};
+      });
+  }
+
+  function elementProbe(tag, url, timeout){
+    return new Promise(function(resolve){
+      var el = document.createElement(tag === 'iframe' ? 'iframe' : tag);
+      var done = false;
+      function finish(ok, how){
+        if (done) return; done = true;
+        try { if (tag === 'iframe') { el.removeAttribute('src'); el.remove(); } else { el.remove(); } } catch(e){}
+        resolve({ok:ok, how:how});
+      }
+      el.onload  = function(){ finish(true,  'loaded'); };
+      el.onerror = function(){ finish(false, 'error'); };
+      if (tag === 'iframe') { el.style.cssText='position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;border:0'; document.body.appendChild(el); }
+      el.src = url;
+      setTimeout(function(){ finish(null, 'timeout'); }, timeout || 5000);
+    });
+  }
+
+  function lnaSupported(){
+    try { new Request('http://192.168.1.1/', {targetAddressSpace:'local'}); return true; }
+    catch(e){ return false; }
+  }
+
+  function run(){
+    results = []; logLines = [];
+    $('tests').innerHTML = '';
+    $('verdict').textContent = 'جاري الفحص…';
+    $('verdict-sub').textContent = 'بنستنى رد الراوتر…';
+    $('verdict-card').style.borderColor = 'rgba(255,255,255,.16)';
+
+    // --- بيئة الصفحة
+    var secure = window.isSecureContext;
+    $('i-origin').textContent = location.origin;
+    $('i-secure').innerHTML = secure ? setChip('ok','آمن') : setChip('bad','غير آمن');
+    var sup = lnaSupported();
+    $('i-lna').innerHTML = sup ? setChip('ok','مدعوم في المتصفح ده') : setChip('warn','مش مدعوم');
+    var conn = navigator.connection || navigator.mozConnection || {};
+    $('i-net').textContent = (conn.type ? conn.type + ' · ' : '') + (conn.effectiveType ? conn.effectiveType : 'غير معروف') +
+                             (conn.downlink ? ' · ~' + conn.downlink + ' ميجا' : '');
+    $('i-ssid').textContent = 'المتصفحات مش بتسمح بقراءة اسم الشبكة';
+
+    if (navigator.permissions && navigator.permissions.query) {
+      navigator.permissions.query({name:'local-network'}).then(function(p){
+        var t = p.state === 'granted' ? 'مسموح' : p.state === 'denied' ? 'مرفوض' : 'لسه بيتسأل';
+        $('i-lnaperm').innerHTML = setChip(p.state === 'granted' ? 'ok' : p.state === 'denied' ? 'bad' : 'warn', t);
+      }).catch(function(){
+        $('i-lnaperm').innerHTML = setChip('idle','مش متاح في المتصفح ده');
+      });
+    } else {
+      $('i-lnaperm').innerHTML = setChip('idle','مش متاح في المتصفح ده');
+    }
+
+    // --- ١: fetch بـ CORS (بيقرا الرد)
+    var p1 = timedFetch(TARGET, {mode:'cors', credentials:'include'}).then(function(r){
+      if (r.ok){
+        addTest('١) fetch — CORS (قراءة الرد)', {chip:setChip('ok','نجح'), detail:'status ' + r.status + ' · type ' + r.type + ' · ' + ms(r.ms)});
+      } else {
+        addTest('١) fetch — CORS (قراءة الرد)', {chip:setChip('bad','اترفض'), detail:r.err + ' · بعد ' + ms(r.ms)});
+      }
+      results.push(r);
+      return r;
+    });
+
+    // --- ٢: fetch بـ no-cors (الطلب بيخرج، الرد مقروءش)
+    var p2 = timedFetch(TARGET, {mode:'no-cors', credentials:'include'}).then(function(r){
+      if (r.ok){
+        addTest('٢) fetch — no-cors (الطلب يخرج ولو الرد مخفي)', {chip:setChip('ok','نجح'), detail:'type ' + r.type + ' · ' + ms(r.ms)});
+      } else {
+        addTest('٢) fetch — no-cors (الطلب يخرج ولو الرد مخفي)', {chip:setChip('bad','اترفض'), detail:r.err + ' · بعد ' + ms(r.ms)});
+      }
+      return r;
+    });
+
+    // --- ٣: fetch مع targetAddressSpace
+    var p3 = (sup ? timedFetch(TARGET, {mode:'cors', targetAddressSpace:'local'}) : Promise.resolve(null)).then(function(r){
+      if (!sup){ addTest('٣) fetch مع targetAddressSpace: local', {chip:setChip('idle','مش مدعوم'), detail:'المتصفح مش بيعرف الخيار ده'}); return null; }
+      if (r.ok){ addTest('٣) fetch مع targetAddressSpace: local', {chip:setChip('ok','نجح'), detail:'status ' + r.status + ' · ' + ms(r.ms)}); }
+      else { addTest('٣) fetch مع targetAddressSpace: local', {chip:setChip('bad','اترفض'), detail:r.err + ' · بعد ' + ms(r.ms)}); }
+      return r;
+    });
+
+    // --- ٤: صورة
+    var p4 = elementProbe('img', TARGET + 'favicon.ico?_=' + Date.now(), 5000).then(function(r){
+      if (r.ok) addTest('٤) صورة من الراوتر (&lt;img&gt;)', {chip:setChip('ok','نجحت — وصل'), detail:'الصورة اتحمّلت فعلًا'});
+      else if (r.how === 'timeout') addTest('٤) صورة من الراوتر (&lt;img&gt;)', {chip:setChip('bad','انتهى الوقت'), detail:'مفيش رد في ٥ ثواني'});
+      else addTest('٤) صورة من الراوتر (&lt;img&gt;)', {chip:setChip('warn','مش حاسم'), detail:'onerror — ممكن الراوتر مش لاقي الملف، أو الطلب محجوب'});
+      return r;
+    });
+
+    // --- ٥: سكريبت
+    var p5 = elementProbe('script', TARGET + '?_=' + Date.now(), 5000).then(function(r){
+      if (r.ok) addTest('٥) سكريبت من الراوتر (&lt;script&gt;)', {chip:setChip('ok','نجح — وصل'), detail:'السكريبت اتحمّل'});
+      else if (r.how === 'timeout') addTest('٥) سكريبت من الراوتر (&lt;script&gt;)', {chip:setChip('bad','انتهى الوقت'), detail:'مفيش رد في ٥ ثواني'});
+      else addTest('٥) سكريبت من الراوتر (&lt;script&gt;)', {chip:setChip('warn','مش حاسم'), detail:'onerror — ممكن محتوى مختلط محجوب أو رد مش سكريبت'});
+      return r;
+    });
+
+    // --- ٦: إطار
+    var p6 = elementProbe('iframe', TARGET + '?_=' + Date.now(), 6000).then(function(r){
+      if (r.ok) addTest('٦) إطار (&lt;iframe&gt;)', {chip:setChip('ok','اتحمّل'), detail:'الإطار فتح الصفحة (مش مقروء من هنا بحكم الأمان)'});
+      else if (r.how === 'timeout') addTest('٦) إطار (&lt;iframe&gt;)', {chip:setChip('bad','انتهى الوقت'), detail:'مفيش تحميل في ٦ ثواني'});
+      else addTest('٦) إطار (&lt;iframe&gt;)', {chip:setChip('warn','مش حاسم'), detail:'onerror'});
+      return r;
+    });
+
+    // --- ٧: مقارنة مع شبكة تانية
+    var p7 = timedFetch(CTRL, {mode:'no-cors'}, 6000).then(function(r){
+      if (r.ok) addTest('٧) مقارنة: عنوان تاني على شبكة تانية (192.168.0.1)', {chip:setChip('warn','رد!'), detail:'يعني فيه جهاز بيرد هناك · ' + ms(r.ms)});
+      else addTest('٧) مقارنة: عنوان تاني على شبكة تانية (192.168.0.1)', {chip:setChip('idle','مفيش رد'), detail:r.err + ' · بعد ' + ms(r.ms)});
+      return r;
+    });
+
+    Promise.all([p1,p2,p3,p4,p5,p6,p7]).then(function(all){
+      var cors = all[0], nocors = all[1], control = all[6];
+      var anyLoad = (all[3] && all[3].ok) || (all[4] && all[4].ok) || (all[5] && all[5].ok);
+      var responded = (nocors && nocors.ok) || anyLoad;
+      var controlOk = !!(control && control.ok);
+      var v, sub, color;
+
+      if (cors && cors.ok){
+        v = 'الراوتر بيرد، والرد مقروء من الموقع.';
+        sub = 'ده أحسن احتمال: الطلبات بتوصل وترجع بالبيانات (CORS مفعّل). برضه اتأكد بالزرار تحت.';
+        color = 'rgba(62,201,122,.55)';
+      } else if (responded && !controlOk){
+        v = 'الطلب بيخرج والرد بيرجع — بس مش مقروء.';
+        sub = 'يعني موبايلك واصل للراوتر فعلًا، لكن المتصفح مش بيسمح للصفحة تقرا رده (CORS). الصفحة الويب تقدر تبعت بس مش تقرا — والتطبيق مطلوب عشان يقرا ويكتب. اتأكد بالزرار تحت.';
+        color = 'rgba(232,163,61,.55)';
+      } else if (controlOk){
+        v = 'النتيجة مش حاسمة من الاختبارات الرقمية.';
+        sub = 'العنوان التاني (192.168.0.1) رد كمان — يعني فيه جهاز بيرد هناك، فمش مضمون إن اللي بيرد هو راوترك. الحكم النهائي: دوس «افتح واجهة الراوتر» تحت؛ لو فتحت صفحة دخول ZTE يبقى إنت على شبكته وواصله.';
+        color = 'rgba(232,163,61,.55)';
+      } else {
+        var fastest = Math.min(cors ? cors.ms : 99999, nocors ? nocors.ms : 99999);
+        if (fastest < 15){
+          v = 'مش واصل: كروم رفض الطلب قبل ما يخرج من المتصفح.';
+          sub = 'الرفض جه في ' + fastest + ' مللي ثانية — يعني mixed content أو إذن الشبكة المحلية، مش الراوتر. جرّب تدوس «افتح واجهة الراوتر» تحت: لو فتحت، يبقى إنت على الشبكة والراوتر شغال، والمشكلة في المتصفح بس.';
+          color = 'rgba(229,84,75,.55)';
+        } else {
+          v = 'الطلب خرج من المتصفح بس مفيش رد مقروء.';
+          sub = 'أبطأ محاولة أخدت ' + fastest + ' مللي ثانية — يعني الطلب عدّى من المتصفح، والرفض في الطريق (CORS) أو الراوتر مش بيرد. اتأكد إنك على واي فاي الراوتر.';
+          color = 'rgba(232,163,61,.55)';
+        }
+      }
+      $('verdict').textContent = v;
+      $('verdict-sub').textContent = sub;
+      $('verdict-card').style.borderColor = color;
+
+      logLines = [
+        '=== اختبار الوصول للراوتر ===',
+        'الوقت: ' + new Date().toISOString(),
+        'المصدر: ' + location.origin,
+        'المتصفح: ' + navigator.userAgent,
+        'الشبكة: ' + ($('i-net').textContent || '-'),
+        'LNA: ' + (sup ? 'مدعوم' : 'مش مدعوم') + ' · الإذن: ' + ($('i-lnaperm').textContent || '-'),
+        'النتيجة: ' + v,
+        'cors: ' + JSON.stringify(cors),
+        'nocors: ' + JSON.stringify(nocors),
+        'img: ' + JSON.stringify(all[3]),
+        'script: ' + JSON.stringify(all[4]),
+        'iframe: ' + JSON.stringify(all[5]),
+        'control: ' + JSON.stringify(all[6]),
+        'controlOk: ' + controlOk
+      ];
+      $('log').textContent = logLines.join('\n');
+    });
+  }
+
+  $('again').addEventListener('click', run);
+  $('copy').addEventListener('click', function(){
+    var txt = $('log').textContent || '';
+    var btn = $('copy');
+    function done(){ btn.textContent = 'اتنسخت ✓'; setTimeout(function(){ btn.textContent = 'انسخ النتيجة'; }, 1600); }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(done).catch(fallback);
+    } else fallback();
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = txt; ta.style.position='fixed'; ta.style.opacity='0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch(e){ btn.textContent = 'مش قادر أنسخ — علّي على النص وانسخه'; }
+      ta.remove();
+    }
+  });
+
+  run();
+})();
+</script>
+</body>
+</html>
